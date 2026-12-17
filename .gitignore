@@ -1,4 +1,5 @@
 build/
 imgui.ini
 en.subject.pdf
+protocol-rfc.html
 *.log

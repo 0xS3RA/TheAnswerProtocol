@@ -180,7 +180,7 @@ void serve_client(int descriptor, std::string remote, std::shared_ptr<tap::Game>
         return;
     }
 
-    timeval recv_timeout{}; // Timeout while waiting for CONNECT
+    timeval recv_timeout{}; // dont hang forever if they never CONNECT
     recv_timeout.tv_sec = static_cast<time_t>(connect_timeout.count());
     ::setsockopt(descriptor, SOL_SOCKET, SO_RCVTIMEO, &recv_timeout, sizeof(recv_timeout));
 
@@ -244,7 +244,7 @@ void serve_client(int descriptor, std::string remote, std::shared_ptr<tap::Game>
                 log_reply(reply);
                 if (!reply.starts_with("ERR")) {
                     player_name = command.arguments.front();
-                    timeval no_timeout{}; // Clear CONNECT timeout once authenticated
+                    timeval no_timeout{}; // ok theyre in, remove the timeout
                     ::setsockopt(descriptor, SOL_SOCKET, SO_RCVTIMEO, &no_timeout,
                                  sizeof(no_timeout));
                 }
@@ -309,7 +309,7 @@ int main(int argc, char** argv)
                 if (errno == EINTR)
                     continue;
                 logger->error("accept_failed", {{"reason", std::strerror(errno)}});
-                std::this_thread::sleep_for(std::chrono::milliseconds(100)); // Backoff
+                std::this_thread::sleep_for(std::chrono::milliseconds(100)); // chill a bit
                 continue;
             }
             if (!clients->add(descriptor, max_connections)) {
@@ -353,10 +353,10 @@ int main(int argc, char** argv)
                 ::close(descriptor);
             }
         }
-        ::close(listener);                   // Stop accepting new connections
-        clients->shutdown_all();             // Wake active client threads
-        clients->wait_all();                 // Wait for all client threads to clean up
-        logger->info("server_stopping", {}); // Log before Logger destructor drains queue
+        ::close(listener); // no more accepts
+        clients->shutdown_all();
+        clients->wait_all(); // wait for client threads or we get use after free :/
+        logger->info("server_stopping", {});
         return EXIT_SUCCESS;
     }
     catch (const std::exception& exception) {

@@ -54,7 +54,7 @@ Options parse_options(int argc, char** argv)
     return options;
 }
 
-// JSON is a subset of YAML 1.2, so yaml-cpp can parse server JSON payloads directly.
+// yaml-cpp eats json just fine, no need for a custom parser
 std::optional<YAML::Node> parse_json(std::string_view text)
 {
     try {

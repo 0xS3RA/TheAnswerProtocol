@@ -1,4 +1,4 @@
-*This project has been created as part of the 42 curriculum by <login1>, <login2>, <login3>.*
+*This project has been created as part of the 42 curriculum by vvan-ach, sasanche, spujol-s.*
 
 # The Answer Protocol (TAP)
 
@@ -180,13 +180,13 @@ cmake --build build --parallel
 
 ## Group Contributions
 
-- `<login1>`: TCP server networking, RFC 42TAP protocol parsing and framing, asynchronous JSON logging, and CLI client.
-- `<login2>`: Game logic (`Game`), combat and quest systems, YAML world design and validation (`world.yaml`, `World`), and automated tests.
-- `<login3>`: Dear ImGui / GLFW graphical client (`tap-gui`), CMake/Makefile build system, documentation, and multiplayer integration testing.
+- `vvan-ach`: TCP server networking, RFC 42TAP protocol parsing and framing, asynchronous JSON logging, and CLI client.
+- `sasanche`: Game logic (`Game`), combat and quest systems, YAML world design and validation (`world.yaml`, `World`), and automated tests.
+- `spujol-s`: Dear ImGui / GLFW graphical client (`tap-gui`), CMake/Makefile build system, documentation, and multiplayer integration testing.
 
 ## Resources
 
-- RFC 42TAP protocol specification (`protocol-rfc.html`)
+- RFC 42TAP protocol specification (attached with the subject)
 - RFC 2119 (Requirement Levels), RFC 5234 (ABNF), RFC 793 (TCP), RFC 3629 (UTF-8)
 - [CMake Documentation](https://cmake.org/documentation/)
 - [yaml-cpp](https://github.com/jbeder/yaml-cpp)
